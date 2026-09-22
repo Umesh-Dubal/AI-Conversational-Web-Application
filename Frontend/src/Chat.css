@@ -1,0 +1,68 @@
+.chat {
+    width: 70%;
+    margin: 20px auto;
+    padding: 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* User message */
+.userdiv {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.userMessage {
+    background-color: #2f2f2f;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 60%;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* GPT message */
+.gptdiv {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+}
+
+.gptMessage {
+    background-color: #212121;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 60%;
+
+    /* Prevent horizontal overflow */
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Markdown code */
+.gptMessage pre {
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* New chat heading */
+h1 {
+    color: white;
+    text-align: center;
+    margin-top: 50px;
+    font-size: 28px;
+}
+
+.hljs{
+    border-radius: 14px;
+}
+
+pre{
+    white-space: pre-wrap;
+}
