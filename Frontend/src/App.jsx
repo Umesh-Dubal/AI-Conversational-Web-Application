@@ -11,6 +11,7 @@ function App() {
   const[prevChat,setPrevChat] = useState([]);
   const[newChat,setNewChat] = useState(true);
   const[allThread,setAllThread] = useState([]);
+  const [showDropdown, setShowDropdown] = useState(false);
 
   const providdervalue ={
     prompt,setPrompt,
@@ -18,7 +19,8 @@ function App() {
     currThreadId,setCurrThreadId,
     newChat,setNewChat,
     prevChat,setPrevChat,
-    allThread,setAllThread
+    allThread,setAllThread,
+    showDropdown, setShowDropdown
   };
   return (
     <div className='app'>

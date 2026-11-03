@@ -6,7 +6,7 @@ import {useState} from "react";
 import { PulseLoader } from "react-spinners";
 function ChatWindow(){
     let [loading, setLoading] = useState(false);
-    const {prompt,setPrompt,reply,setReply,currThreadId,prevChat,setPrevChat,setNewChat} = useContext(MyContext);
+    const {prompt,setPrompt,reply,setReply,currThreadId,prevChat,setPrevChat,setNewChat,showDropdown, setShowDropdown} = useContext(MyContext);
 
     const getReply = async () => {
     setNewChat(false)
@@ -83,7 +83,23 @@ function ChatWindow(){
             <div className="navbar">
                 <span>SigmaGPT <i className="fa-solid fa-angle-down"></i></span>
                 <div className="userIconDiv">
-                    <span><i className="fa-solid fa-user"></i></span>
+                    <span onClick={() => setShowDropdown(!showDropdown)}>
+                        <i className="fa-solid fa-user"></i>
+                    </span>
+
+                    {showDropdown && (
+                        <div className="profileDropdown">
+                            <div className="dropdownItem">
+                                <i className="fa-solid fa-user"></i>
+                                <span>Profile</span>
+                            </div>
+
+                            <div className="dropdownItem">
+                                <i className="fa-solid fa-gear"></i>
+                                <span>Settings</span>
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div>
 

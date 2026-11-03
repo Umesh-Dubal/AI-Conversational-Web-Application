@@ -199,22 +199,45 @@
 }
 
 
-/* ================= SCROLLBAR ================= */
-
-/* .chatwindow ::-webkit-scrollbar {
-    width: 6px;
+.userIconDiv {
+    position: relative;
+    cursor: pointer;
 }
 
-.chatwindow ::-webkit-scrollbar-track {
-    background: transparent;
+.userIconDiv > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.chatwindow ::-webkit-scrollbar-thumb {
-    background-color: #444;
-
+.profileDropdown {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    width: 160px;
+    background-color: #262626;
+    border: 1px solid #444;
     border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 100;
 }
 
-.chatwindow ::-webkit-scrollbar-thumb:hover {
-    background-color: #555;
-} */
+.dropdownItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 12px;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.dropdownItem:hover {
+    background-color: #3a3a3a;
+}
+
+.dropdownItem i {
+    width: 16px;
+}
