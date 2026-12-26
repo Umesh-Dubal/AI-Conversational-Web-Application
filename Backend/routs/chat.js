@@ -1,13 +1,16 @@
 import express from "express";
 import Thread from "../models/thread.js";
 import getOpenAPIResponse from "../utils/openai.js";
+import authMiddleware from "../middleware/authMiddleware.js";
 
 const router = express.Router();
+router.use(authMiddleware);
 
 router.post("/test", async (req, res) => {
     try {
         const thread = new Thread({
             threadId: "xyz",
+            userId: req.userId,
             title: "Testing new thread2"
         });
 
@@ -28,8 +31,8 @@ router.post("/test", async (req, res) => {
 router.get("/thread", async (req, res) => {
     try {
         const threads = await Thread
-            .find({})
-            .sort({ updatedAt: -1 });
+        .find({ userId: req.userId })
+        .sort({ updatedAt: -1 });
 
         return res.json(threads);
 
@@ -47,7 +50,10 @@ router.get("/thread/:threadId", async (req, res) => {
     const { threadId } = req.params;
 
     try {
-        const thread = await Thread.findOne({ threadId });
+        const thread = await Thread.findOne({
+            threadId,
+            userId: req.userId
+        });
 
         if (!thread) {
             return res.status(404).json({
@@ -72,7 +78,8 @@ router.delete("/thread/:threadId", async (req, res) => {
 
     try {
         const deletedThread = await Thread.findOneAndDelete({
-            threadId
+            threadId,
+            userId: req.userId
         });
 
         if (!deletedThread) {
@@ -105,12 +112,16 @@ router.post("/chat", async (req, res) => {
     }
 
     try {
-        let threadid = await Thread.findOne({ threadId });
+        let threadid = await Thread.findOne({
+            threadId,
+            userId: req.userId
+        });
 
         if (!threadid) {
 
             threadid = new Thread({
                 threadId,
+                userId: req.userId,
                 title: message,
                 messages: [
                     {
@@ -119,7 +130,6 @@ router.post("/chat", async (req, res) => {
                     }
                 ]
             });
-
         } else {
 
             threadid.messages.push({

@@ -12,23 +12,31 @@ body{
     display:flex;
 }
 
-/* * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: "Inter", "Roboto", "Open Sans", Arial, sans-serif;
+.auth-container {
+    width: 350px;
+    margin: 100px auto;
+    padding: 30px;
+    text-align: center;
+    background: #202020;
+    color: white;
+    border-radius: 12px;
 }
 
-body {
-    background-color: #212121;
-    color: #ececec;
-    height: 100vh;
-    overflow: hidden;
-}
-
-.app {
+.auth-container form {
     display: flex;
-    height: 100vh;
-    width: 100%;
-    background-color: #212121;
-} */
+    flex-direction: column;
+    gap: 15px;
+}
+
+.auth-container input,
+.auth-container button {
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+}
+
+.auth-container button {
+    cursor: pointer;
+    background: #10a37f;
+    color: white;
+}

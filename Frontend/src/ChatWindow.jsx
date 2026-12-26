@@ -4,60 +4,57 @@ import { MyContext } from "./MyContext.jsx";
 import { useContext ,useEffect} from "react";
 import {useState} from "react";
 import { PulseLoader } from "react-spinners";
+import { useAuth } from "./context/AuthContext.jsx";
+
 function ChatWindow(){
     let [loading, setLoading] = useState(false);
+    const { token, logout, user } = useAuth();
     const {prompt,setPrompt,reply,setReply,currThreadId,prevChat,setPrevChat,setNewChat,showDropdown, setShowDropdown} = useContext(MyContext);
 
     const getReply = async () => {
-    setNewChat(false)
     if (!prompt.trim()) return;
 
+    setNewChat(false);
     setLoading(true);
 
     const currentPrompt = prompt;
 
-    const option = {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            message: currentPrompt,
-            threadId: currThreadId
-        })
-    };
-
     try {
-        const response = await fetch(
-            "http://localhost:8080/api/chat",
-            option
-        );
+        const response = await fetch("http://localhost:8080/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                message: currentPrompt,
+                threadId: currThreadId
+            })
+        });
 
         const res = await response.json();
 
+        if (!response.ok) {
+            throw new Error(res.message || "Chat API failed");
+        }
+
         console.log(res);
 
-        // Add both messages directly
-        setPrevChat(prevChat => [
-            ...prevChat,
-            {
-                role: "user",
-                content: currentPrompt
-            },
-            {
-                role: "assistant",
-                content: res.assistantreply
-            }
+        setPrevChat(prev => [
+            ...prev,
+            { role: "user", content: currentPrompt },
+            { role: "assistant", content: res.assistantreply }
         ]);
 
         setPrompt("");
         setReply(res.assistantreply);
 
     } catch (err) {
-        console.log(err);
+        console.error("Chat error:", err);
+        alert(err.message);
+    } finally {
+        setLoading(false);
     }
-
-    setLoading(false);
 };
     // append to prevChat
 //     useEffect(() => {
@@ -89,15 +86,26 @@ function ChatWindow(){
 
                     {showDropdown && (
                         <div className="profileDropdown">
+
                             <div className="dropdownItem">
                                 <i className="fa-solid fa-user"></i>
-                                <span>Profile</span>
+                                <span>{user?.name || "User"}</span>
                             </div>
 
                             <div className="dropdownItem">
                                 <i className="fa-solid fa-gear"></i>
                                 <span>Settings</span>
                             </div>
+
+                            <div
+                                className="dropdownItem"
+                                onClick={logout}
+                                style={{ cursor: "pointer" }}
+                            >
+                                <i className="fa-solid fa-right-from-bracket"></i>
+                                <span>Logout</span>
+                            </div>
+
                         </div>
                     )}
                 </div>

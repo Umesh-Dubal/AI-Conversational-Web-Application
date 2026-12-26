@@ -2,6 +2,7 @@ import "./Chat.css";
 import { MyContext } from "./MyContext.jsx";
 import { useContext, useState, useEffect } from "react";
 import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
 import "highlight.js/styles/github-dark.css";
 
@@ -52,7 +53,10 @@ function Chat() {
                     ) : (
                         <div className="gptdiv" key={index}>
                             <div className="gptMessage">
-                                <Markdown rehypePlugins={[rehypeHighlight]}>
+                                <Markdown
+                                    remarkPlugins={[remarkGfm]}
+                                    rehypePlugins={[rehypeHighlight]}
+                                >
                                     {chat.content}
                                 </Markdown>
                             </div>

@@ -2,21 +2,37 @@ import "./Sidebar.css";
 import { useContext ,useEffect} from "react";
 import { MyContext } from "./MyContext.jsx";
 import {v1 as uuidv1} from "uuid";
+import { useAuth } from "./context/AuthContext.jsx";
 
 function Sidebar(){
+    const { token } = useAuth();
     const{allThread,setAllThread,currThreadId,setNewChat,setPrompt,setReply,setPrevChat,setCurrThreadId} = useContext(MyContext)
-    const getAllThread = async()=>{
-        try{
-            const response = await fetch("http://localhost:8080/api/thread");
+
+    const getAllThread = async () => {
+        try {
+            const response = await fetch("http://localhost:8080/api/thread", {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            });
 
             const res = await response.json();
-            const filterdata = res.map(thread =>({threadId:thread.threadId,title:thread.title}));
-            //console.log(filterdata);
+
+            if (!response.ok) {
+                throw new Error(res.message || "Failed to load chats");
+            }
+
+            const filterdata = res.map(thread => ({
+                threadId: thread.threadId,
+                title: thread.title
+            }));
+
             setAllThread(filterdata);
-        }catch(err){
-            console.log(err)
+
+        } catch (err) {
+            console.log(err);
         }
-    }
+    };
 
     useEffect(()=>{
         getAllThread()
@@ -30,35 +46,64 @@ function Sidebar(){
         setCurrThreadId(uuidv1())
     }
 
-    const changeThread = async(newThreadId)=>{
+    const changeThread = async (newThreadId) => {
         setCurrThreadId(newThreadId);
-        try{
-            const response = await fetch(`http://localhost:8080/api/thread/${newThreadId}`)
-            const res = await response.json();
-            // console.log(res)+
-            setPrevChat(res)
-            setNewChat(false)
-            setReply(null)
-        }catch(err){
-            console.log(err)
-        }
-    }
 
-    const deleteThread = async (threadId)=>{
-        try{
-            const response = await fetch(`http://localhost:8080/api/thread/${threadId}`,{method: "DELETE"});
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/thread/${newThreadId}`,
+                {
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                }
+            );
+
             const res = await response.json();
-            console.log(res);
-            setAllThread(prev =>
-                    prev.filter(thread => thread.threadId !== threadId)
-                );
-            if(threadId === currThreadId){
-                createNewChat();
+
+            if (!response.ok) {
+                throw new Error(res.message || "Failed to load conversation");
             }
-        }catch(err){
+
+            setPrevChat(res);
+            setNewChat(false);
+            setReply(null);
+
+        } catch (err) {
             console.log(err);
         }
-    }
+    };
+
+    const deleteThread = async (threadId) => {
+        try {
+            const response = await fetch(
+                `http://localhost:8080/api/thread/${threadId}`,
+                {
+                    method: "DELETE",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                }
+            );
+
+            const res = await response.json();
+
+            if (!response.ok) {
+                throw new Error(res.message || "Failed to delete chat");
+            }
+
+            setAllThread(prev =>
+                prev.filter(thread => thread.threadId !== threadId)
+            );
+
+            if (threadId === currThreadId) {
+                createNewChat();
+            }
+
+        } catch (err) {
+            console.log(err);
+        }
+    };
     return (
         <section>
             
